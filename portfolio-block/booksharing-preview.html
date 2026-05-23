@@ -1,0 +1,97 @@
+<section class="booksharing-preview" aria-label="BookSharing architecture preview">
+  <style>
+    .booksharing-preview {
+      --accent: #4f8cff;
+      --panel: rgba(9, 13, 27, 0.86);
+      --border: rgba(145, 170, 255, 0.26);
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(79, 140, 255, 0.2), transparent 34%),
+        linear-gradient(135deg, #07111f 0%, #12335f 48%, #101827 100%);
+      color: #f8fafc;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      box-shadow: 0 24px 70px rgba(2, 6, 23, 0.32);
+    }
+
+    .booksharing-preview h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 1;
+    }
+
+    .booksharing-preview p {
+      max-width: 720px;
+      margin: 0 0 24px;
+      color: #c5ccda;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .booksharing-flow {
+      display: grid;
+      grid-template-columns: minmax(110px, 1fr) 34px minmax(110px, 1fr) 34px minmax(110px, 1fr) 34px minmax(110px, 1fr) 34px minmax(110px, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .booksharing-node {
+      min-height: 96px;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      color: #eef2ff;
+      font-weight: 800;
+      text-align: center;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .booksharing-node:hover {
+      transform: translateY(-3px);
+      border-color: rgba(79, 140, 255, 0.62);
+    }
+
+    .booksharing-arrow {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    @media (max-width: 760px) {
+      .booksharing-preview {
+        padding: 22px;
+        border-radius: 14px;
+      }
+
+      .booksharing-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .booksharing-arrow {
+        width: 2px;
+        height: 22px;
+        justify-self: center;
+        background: linear-gradient(180deg, transparent, var(--accent), transparent);
+      }
+    }
+  </style>
+
+  <h2>BookSharing App</h2>
+  <p>University client/server project showing a CLI client, Spring Boot REST API, service/repository layers and MySQL persistence.</p>
+  <div class="booksharing-flow">
+    <div class="booksharing-node">Client / CLI</div>
+    <div class="booksharing-arrow"></div>
+    <div class="booksharing-node">REST API</div>
+    <div class="booksharing-arrow"></div>
+    <div class="booksharing-node">Spring Boot Services</div>
+    <div class="booksharing-arrow"></div>
+    <div class="booksharing-node">Repository Layer</div>
+    <div class="booksharing-arrow"></div>
+    <div class="booksharing-node">MySQL Database</div>
+  </div>
+</section>
