@@ -63,7 +63,7 @@ To add BookSharing manually:
 3. Replace the placeholder GitHub URL:
 
 ```txt
-https://github.com/your-username/booksharing
+https://github.com/geroge112/booksharing
 ```
 
 with the real repository URL after publishing.

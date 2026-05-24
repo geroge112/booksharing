@@ -8,6 +8,7 @@ out/
 
 ### Local application config / credentials ###
 **/src/main/resources/application.properties
+.env
 *.env
 *.local
 *.secret

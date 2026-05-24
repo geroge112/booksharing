@@ -22,6 +22,7 @@ BookSharing App is a university client/server project for book sharing. It demon
 - JDK 17
 - MySQL 8 or compatible MySQL server
 - Internet access for the first Gradle wrapper dependency download
+- Docker Desktop, if using the Docker Compose demo flow
 
 ## Features
 
@@ -107,6 +108,76 @@ http://localhost:8080
 ```
 
 The value is stored in `client/src/main/java/ru/george/booksharing/client/model/ApiConfig.java`.
+
+## Docker Compose Demo
+
+For a portfolio/local demo, the backend server and MySQL database can be started with Docker Compose.
+
+This keeps credentials in environment variables and does not require committing a local `application.properties` file.
+
+1. Create a local `.env` file from the safe template:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+2. Edit `.env` if you want different local demo values.
+
+3. Start MySQL and the Spring Boot server:
+
+```powershell
+docker compose up --build
+```
+
+Ports:
+
+```txt
+Server API: http://localhost:8080
+MySQL host port: 3307
+MySQL container port: 3306
+```
+
+The server connects to MySQL through the Docker Compose service name:
+
+```txt
+mysql:3306
+```
+
+Check the API:
+
+```powershell
+curl http://localhost:8080/users
+```
+
+Create a demo user:
+
+```powershell
+curl -X POST http://localhost:8080/users `
+  -H "Content-Type: application/json" `
+  -d "{\"username\":\"demo\",\"password\":\"demo\",\"role\":\"USER\"}"
+```
+
+Create a demo book:
+
+```powershell
+curl -X POST http://localhost:8080/books `
+  -H "Content-Type: application/json" `
+  -d "{\"title\":\"Clean Code\",\"author\":\"Robert C. Martin\",\"year\":2008,\"genre\":\"Software\",\"userId\":1}"
+```
+
+Stop containers:
+
+```powershell
+docker compose down
+```
+
+Stop containers and remove the local MySQL volume:
+
+```powershell
+docker compose down -v
+```
+
+The CLI client is not Dockerized in this first step. It can be added later as a separate `booksharing-client` service that talks to `booksharing-server`.
 
 ## API Overview
 

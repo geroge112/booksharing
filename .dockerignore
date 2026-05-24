@@ -1,0 +1,12 @@
+.git
+.gradle
+**/build
+**/out
+**/target
+.idea
+.vscode
+server/src/main/resources/application.properties
+.env
+*.log
+*.tmp
+secrets

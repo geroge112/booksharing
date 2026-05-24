@@ -61,5 +61,5 @@ MySQL Database
 ## Portfolio Metadata
 
 - Project type: University Client/Server Project
-- GitHub link: `https://github.com/your-username/booksharing`
+- GitHub link: `https://github.com/geroge112/booksharing`
 - Live/demo: local backend + CLI demo only
